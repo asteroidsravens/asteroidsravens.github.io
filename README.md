@@ -6,9 +6,13 @@ A free, interactive walk-through of how Beethoven's *Immortal Beloved* letter â€
 
 History Channel would look for aliens. We looked at a hotel register.
 
-**Play it here:** [https://asteroidsravens.github.io/the-immortal-case/](https://asteroidsravens.github.io/the-immortal-case/)
+**Play it here (anyone, no login):** [https://asteroidsravens.github.io/](https://asteroidsravens.github.io/)
 
-If Pages is still warming up, use the always-on mirror: [https://raw.githack.com/asteroidsravens/the-immortal-case/main/index.html](https://raw.githack.com/asteroidsravens/the-immortal-case/main/index.html)
+**Source repo:** [github.com/asteroidsravens/the-immortal-case](https://github.com/asteroidsravens/the-immortal-case)
+
+**YouTube Short (9:16, captions already burned in):** [youtube-short.mp4](./youtube-short.mp4)
+
+Recording script: [SHORT-SCRIPT.md](./SHORT-SCRIPT.md)
 
 ## The formula
 
