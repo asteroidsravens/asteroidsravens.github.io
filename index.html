@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Immortal Case — How to Use AI to Solve 200-Year-Old Mysteries</title>
+<meta name="description" content="Free interactive walk-through of how Beethoven's Immortal Beloved letter was cracked with timelines, hotel registers, and mail schedules. Not always aliens." />
+<meta name="theme-color" content="#2a231a" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --parchment:#f3ead8; --parchment-dark:#e6d9bd; --cream:#fffaf0; --paper:#fffcf5;
+  --ink:#2a231a; --ink-soft:#5a4f3f; --sepia:#7c5a34; --sepia-dark:#4d3a22;
+  --wine:#a3312a; --wine-soft:#c96a4f; --gold:#b08d3e; --antonie:#2e6b52; --josephine:#6b5570;
+  --display:"Fraunces","Iowan Old Style",Georgia,serif;
+  --body:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);background:var(--parchment);color:var(--ink);-webkit-font-smoothing:antialiased}
+button, [role=button]{cursor:pointer}
+::selection{background:var(--gold);color:#fff}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2}
+p{text-wrap:pretty}
+nav#stepnav{position:sticky;top:0;z-index:40;background:rgba(42,35,26,.95);backdrop-filter:blur(8px);display:flex;overflow-x:auto;border-bottom:1px solid rgba(176,141,62,.25)}
+nav#stepnav button{flex:1 0 auto;background:none;border:none;color:#cbb98a;font-family:var(--display);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 12px;border-bottom:2px solid transparent}
+nav#stepnav button.active{color:var(--parchment);border-bottom-color:var(--gold)}
+header.hero{position:relative;padding:90px 20px 80px;text-align:center;color:var(--parchment);overflow:hidden;background:#1d1712}
+header.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+header.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,23,18,.7),rgba(29,23,18,.55) 55%,var(--parchment))}
+header.hero .inner{position:relative;max-width:720px;margin:0 auto}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;color:var(--gold);margin-bottom:16px;font-family:var(--display)}
+header.hero h1{font-size:clamp(2rem,5vw,3.3rem);margin:0 0 20px;font-weight:600}
+header.hero .sub{max-width:640px;margin:0 auto;font-size:1.08rem;color:#e4d7b8;line-height:1.65;font-style:italic}
+.byline{margin-top:22px;font-size:.88rem;color:#cbb98a}
+section{max-width:760px;margin:0 auto;padding:64px 22px}
+.wide{max-width:980px}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);font-weight:700;background:rgba(163,49,42,.1);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+h2{font-size:clamp(1.6rem,3.2vw,2.15rem);margin:0 0 16px;color:var(--sepia-dark)}
+.lead{font-size:1.12rem;line-height:1.75;color:var(--ink-soft)}
+.body{font-size:1.02rem;line-height:1.8}
+blockquote{border-left:3px solid var(--gold);background:rgba(176,141,62,.1);margin:24px 0;padding:16px 22px;font-family:var(--display);font-style:italic;color:var(--sepia-dark);border-radius:0 8px 8px 0}
+.figure{margin:28px 0;text-align:center}
+.figure img{max-width:100%;border-radius:8px;border:6px solid var(--paper);box-shadow:0 12px 30px rgba(30,20,5,.2);display:block;width:100%}
+.figure figcaption{margin-top:10px;font-size:.85rem;color:var(--ink-soft);font-style:italic}
+.datagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.flip{perspective:1200px;height:150px}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d}
+.flip.is-on .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center}
+.front{background:linear-gradient(145deg,var(--cream),var(--parchment-dark));border:1px solid var(--gold);color:var(--sepia-dark);font-weight:600;font-family:var(--display)}
+.front::after{content:"click to reveal";position:absolute;bottom:8px;left:0;right:0;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--wine-soft);font-weight:400}
+.back{background:var(--sepia-dark);color:var(--parchment);transform:rotateY(180deg);font-size:.88rem;line-height:1.5}
+.timeline{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-top:22px}
+.tnode{flex:1 0 148px;background:var(--paper);border:1px solid var(--parchment-dark);border-radius:10px;padding:14px;cursor:pointer}
+.tnode.on{border-color:var(--wine);background:linear-gradient(180deg,#fff,#fbeee7)}
+.tdate{font-weight:700;color:var(--wine);font-size:.85rem;font-family:var(--display)}
+.tdetail{background:var(--paper);border:1px solid var(--parchment-dark);border-radius:10px;padding:18px 22px;margin-top:8px;line-height:1.7}
+.mapwrap{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:22px}
+@media (max-width:760px){.mapwrap{grid-template-columns:1fr}}
+.schematic{background:var(--cream);border:1px solid var(--parchment-dark);border-radius:12px;padding:16px}
+.schematic svg{width:100%;height:auto;display:block}
+.city-dot{cursor:pointer}
+#mapinfo{background:var(--paper);border:1px solid var(--parchment-dark);border-radius:10px;padding:18px;line-height:1.65;font-size:.95rem}
+.archive-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media (max-width:700px){.archive-grid{grid-template-columns:1fr}}
+.acard{background:var(--paper);border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06);border-top:5px solid #999}
+.acard.match{border-top-color:var(--antonie)}
+.ahead{padding:16px 18px;display:flex;justify-content:space-between;gap:10px;cursor:pointer;align-items:flex-start}
+.ahead h4{margin:0;font-size:1.02rem;font-family:var(--display)}
+.pill{font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:20px;font-weight:700;white-space:nowrap}
+.pill.yes{background:rgba(46,107,82,.12);color:var(--antonie)}
+.pill.no{background:rgba(120,120,120,.14);color:#666}
+.abody{display:none;padding:0 18px 16px;font-size:.92rem;line-height:1.7;color:var(--ink-soft)}
+.acard.open .abody{display:block}
+.toggle{display:flex;justify-content:center;gap:8px;margin:28px 0 14px;flex-wrap:wrap}
+.sbtn{padding:9px 18px;border-radius:999px;border:2px solid var(--parchment-dark);background:var(--paper);font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--ink-soft)}
+.sbtn[data-s=antonie].on{background:var(--antonie);border-color:var(--antonie);color:#fff}
+.sbtn[data-s=josephine].on{background:var(--josephine);border-color:var(--josephine);color:#fff}
+.sbtn[data-s=beethoven].on{background:var(--ink);border-color:var(--ink);color:#fff}
+table.matrix{width:100%;border-collapse:collapse;background:var(--paper);border-radius:12px;overflow:hidden;font-size:.92rem}
+table.matrix th{background:rgba(230,217,189,.7);text-align:left;padding:12px;font-family:var(--display);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sepia-dark)}
+table.matrix td{padding:12px;border-top:1px solid var(--parchment-dark);vertical-align:top}
+.portraits{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+@media (max-width:640px){.portraits{grid-template-columns:1fr}}
+.pcard{background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(30,20,5,.18)}
+.pcard.win{outline:2px solid var(--antonie)}
+.pcard.lose{filter:grayscale(.35);opacity:.92}
+.pcard img{width:100%;height:280px;object-fit:cover;object-position:top;display:block}
+.pcaption{padding:12px 14px}
+.pname{font-family:var(--display);font-weight:700}
+.verdict-banner{margin-top:28px;background:var(--ink);color:var(--parchment);border-radius:14px;padding:32px 22px;text-align:center}
+.verdict-banner .vlabel{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-size:.72rem;font-family:var(--display)}
+.verdict-banner h3{font-size:2rem;margin:10px 0 12px;color:var(--parchment)}
+.formula{list-style:none;padding:0;margin:22px 0}
+.formula li{background:var(--paper);border:1px solid var(--parchment-dark);border-radius:10px;padding:14px 16px;margin-bottom:8px;cursor:pointer}
+.formula li.done{background:rgba(46,107,82,.1);border-color:rgba(46,107,82,.35);text-decoration:line-through;color:var(--ink-soft)}
+.cta{background:var(--paper);border:1px solid var(--parchment-dark);border-radius:14px;padding:22px;margin-top:24px}
+textarea{width:100%;min-height:90px;border:1px solid var(--parchment-dark);border-radius:8px;padding:10px;font-family:inherit;background:var(--cream);margin:12px 0}
+.submit{background:var(--wine);color:var(--parchment);border:none;border-radius:999px;padding:10px 20px;font-family:var(--display);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a,.links button{border:1px solid rgba(42,35,26,.2);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:700;color:var(--ink);text-decoration:none;font-family:var(--display)}
+footer{background:var(--ink);color:#cbb98a;padding:48px 22px;text-align:center}
+footer ul{max-width:560px;margin:14px auto 0;text-align:left;color:#a99a7c;line-height:1.7}
+.sig{margin-top:22px;font-family:var(--display);font-style:italic;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.flip-inner{transition:none} html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="stepnav">
+  <button data-target="s1">01 Source</button>
+  <button data-target="s2">02 Timeline</button>
+  <button data-target="s3">03 Archives</button>
+  <button data-target="s4">04 Suspects</button>
+  <button data-target="s5">05 Verdict</button>
+  <button data-target="s6">The Formula</button>
+</nav>
+<header class="hero">
+  <img class="bg" src="assets/hero-desk.jpg" alt="" />
+  <div class="veil"></div>
+  <div class="inner">
+    <div class="eyebrow">A data-driven cold case</div>
+    <h1>How to Use AI to Solve<br>200-Year-Old Mysteries</h1>
+    <p class="sub">The secret isn't intuition. It's the data. An interactive walk-through of how Beethoven's Immortal Beloved letter — unsolved for two centuries — was cracked with timelines, hotel registers, and mail schedules.</p>
+    <div class="byline">By Jess · Scroll, tap, flip, and test the suspects</div>
+    <div class="byline" style="opacity:.7;font-size:.8rem">Free to share. Free to remix. Not always aliens.</div>
+  </div>
+</header>
+<section id="intro">
+  <span class="tag">The Hook</span>
+  <h2>A raw, unsent, 10-page pencil scribble</h2>
+  <p class="lead">Hey friends — Jess here. I got completely sucked into one of the greatest unsolved love stories in music history: Beethoven's <em>Immortal Beloved</em> letter, written in July 1812 and fought over by scholars for 200 years. Who was she? Why couldn't they be together? Was it even solvable?</p>
+  <p class="body">Most people treat it like romantic folklore. I treated it like a data problem. AI doesn't "guess" its way to truth on cold cases. It excavates, cross-references, timelines, and maps primary sources at a speed no human team could match in a lifetime.</p>
+  <p class="body">History Channel would look for aliens. We looked at a hotel register. Here's exactly how we solved it, step by step.</p>
+</section>
+<section id="s1">
+  <span class="tag">Step 1</span>
+  <h2>Start with the primary source</h2>
+  <p class="body">We didn't begin with theories. We began with the document itself. Beethoven wrote it in pencil over three sittings — July 6 morning, July 6 evening, July 7 morning — from the spa town of Teplitz. It was never mailed. No envelope. No year. Just raw emotion.</p>
+  <figure class="figure">
+    <img src="assets/letter.jpg" alt="Autograph pages of Beethoven's Immortal Beloved letter" />
+    <figcaption>High-resolution scans of the letter pages. This is the raw data.</figcaption>
+  </figure>
+  <blockquote>
+    "My trip was frightful, I arrived here only at 4 o'clock yesterday morning…"<br>
+    "Mondays or Thursdays are the only days the mail goes from here to K…"<br>
+    "You will probably not receive the first news of me until Saturday…"<br>
+    "We will probably see each other soon…"<br>
+    "You are not completely mine, I am not completely yours…"
+  </blockquote>
+  <p class="body"><strong>Key data points extracted.</strong> Click each card to reveal what it told us.</p>
+  <div class="datagrid" id="datacards"></div>
+</section>
+<section id="s2" class="wide">
+  <span class="tag">Step 2</span>
+  <h2>Build the timeline & geography</h2>
+  <p class="body">AI helped reconstruct the exact movements like a detective building a case file. Click a date.</p>
+  <div class="timeline" id="timeline"></div>
+  <div class="tdetail" id="timeline-detail"></div>
+  <figure class="figure">
+    <img src="assets/prague-coach.jpg" alt="Dawn coach leaving a foggy Prague square, 1812" />
+    <figcaption>Opposite directions at dawn. Beethoven to Teplitz. She to "K."</figcaption>
+  </figure>
+  <p class="body">The three towns form a tiny triangle in western Bohemia — all within 1–2 days by coach. That's why <em>"we will probably see each other soon"</em> made perfect logistical sense. Tap a city.</p>
+  <div class="mapwrap">
+    <div class="schematic">
+      <svg viewBox="0 0 420 300">
+        <line x1="90" y1="230" x2="330" y2="70" stroke="#2a231a" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+        <line x1="90" y1="230" x2="230" y2="260" stroke="#2e6b52" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+        <line x1="330" y1="70" x2="230" y2="260" stroke="#b08d3e" stroke-width="2.5" stroke-dasharray="2 4" fill="none"/>
+        <circle class="city-dot" data-city="prague" cx="90" cy="230" r="9" fill="#a3312a"></circle>
+        <text x="48" y="258" font-family="Fraunces,Georgia,serif" font-size="13" font-weight="700" fill="#4d3a22">Prague</text>
+        <circle class="city-dot" data-city="teplitz" cx="330" cy="70" r="9" fill="#2a231a"></circle>
+        <text x="292" y="54" font-family="Fraunces,Georgia,serif" font-size="13" font-weight="700" fill="#4d3a22">Teplitz</text>
+        <circle class="city-dot" data-city="karlsbad" cx="230" cy="260" r="9" fill="#2e6b52"></circle>
+        <text x="168" y="290" font-family="Fraunces,Georgia,serif" font-size="13" font-weight="700" fill="#4d3a22">Karlsbad ("K")</text>
+      </svg>
+    </div>
+    <div id="mapinfo"></div>
+  </div>
+  <figure class="figure">
+    <img src="assets/teplitz.jpg" alt="Misty Teplitz spa colonnade at 4 a.m." />
+    <figcaption>Teplitz at 4 a.m. — the hour the letter itself names.</figcaption>
+  </figure>
+</section>
+<section id="s3">
+  <span class="tag">Step 3</span>
+  <h2>Go to the actual archives</h2>
+  <p class="body">This is where most theories die — and where the data won. We pulled the official 1812 <em>Fremdenlisten / Kurlisten</em>. Expand each record.</p>
+  <figure class="figure"><img src="assets/ledger.jpg" alt="An 1812 guest register ledger" /></figure>
+  <div class="archive-grid" id="archive-grid"></div>
+</section>
+<section id="s4" class="wide">
+  <span class="tag">Step 4</span>
+  <h2>Visual timelines make the truth obvious</h2>
+  <p class="body">When the confirmed locations were overlaid day by day, the pattern became undeniable. Toggle each person.</p>
+  <div class="toggle">
+    <button class="sbtn on" data-s="beethoven">Beethoven</button>
+    <button class="sbtn on" data-s="antonie">Antonie Brentano</button>
+    <button class="sbtn on" data-s="josephine">Josephine von Brunsvik</button>
+  </div>
+  <table class="matrix">
+    <thead><tr></tr></thead>
+    <tbody id="matrix-body"></tbody>
+  </table>
+  <p class="body" style="margin-top:18px">The letter's own logistics only work for one woman. Josephine's last confirmed location in this window was Vienna — no pins, no data, no registration placing her anywhere near the triangle.</p>
+</section>
+<section id="s5">
+  <span class="tag">The Conclusion</span>
+  <h2>After 200+ years of debate</h2>
+  <p class="body">We didn't "feel" our way to this. We followed the registers, the mail schedules, the travel records, and the exact dates Beethoven himself gave us.</p>
+  <div class="portraits">
+    <figure class="pcard lose">
+      <img src="assets/josephine.jpg" alt="Josephine von Brunsvik" />
+      <figcaption class="pcaption"><div class="pname">Josephine von Brunsvik</div><div>Ruled out — no data</div></figcaption>
+    </figure>
+    <figure class="pcard win">
+      <img src="assets/antonie.jpg" alt="Antonie Brentano" />
+      <figcaption class="pcaption"><div class="pname">Antonie Brentano</div><div style="color:var(--antonie)">The Immortal Beloved</div></figcaption>
+    </figure>
+  </div>
+  <div class="verdict-banner">
+    <div class="vlabel">Final verdict</div>
+    <h3>It was Antonie Brentano.</h3>
+    <p>She was married, with children — which is why "you are not completely mine, I am not completely yours" and "love demands everything… but necessity speaks." Josephine had the earlier emotional history with Beethoven, but the July 1812 data simply doesn't place her on the map.</p>
+  </div>
+</section>
+<section id="s6">
+  <span class="tag">The Real Lesson</span>
+  <h2>The formula for solving any cold case</h2>
+  <p class="body">AI is not magic. It's the world's fastest research assistant for primary sources. Tap off each step.</p>
+  <ul class="formula" id="formula-list"></ul>
+  <p class="body">That's how you solve cold cases — whether they're 200 years old or sitting in a company's data lake. Stop romanticizing the mystery. Start interrogating the data.</p>
+  <div class="cta">
+    <div style="font-weight:700;font-family:var(--display);color:var(--sepia-dark)">What cold case are you chasing?</div>
+    <div style="font-size:.85rem;color:var(--ink-soft)">Stays on this device. Nothing is sent anywhere.</div>
+    <textarea id="cta-input" placeholder="Type your mystery here..."></textarea>
+    <button class="submit" id="cta-submit">Let's go dig</button>
+    <div id="cta-msg" style="margin-top:10px;color:var(--antonie)"></div>
+    <div class="links">
+      <a href="https://github.com/asteroidsravens/the-immortal-case">Source on GitHub — MIT, free</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div style="color:var(--parchment);font-family:var(--display);font-weight:700">Sources & further reading</div>
+  <ul>
+    <li>The original letter — Staatsbibliothek zu Berlin / Library of Congress World Digital Library</li>
+    <li>Prague Fremdenliste & Karlsbad Kurliste, 1812 (cited in Kopitz, Solomon, Thomas-San-Galli)</li>
+    <li>Maynard Solomon's work on Antonie Brentano</li>
+    <li>Rita Steblin's work on Josephine (for the counter-case)</li>
+  </ul>
+  <div class="sig">The data has spoken. The mystery is solved. — Jess</div>
+</footer>
+<script>
+const dataPoints=[
+  {front:"Arrival Time",back:"He arrived in Teplitz at 4 a.m. on July 5, 1812 — after a nightmare coach journey from Prague."},
+  {front:"Writer's Location",back:"He was writing from Teplitz, a spa town in western Bohemia."},
+  {front:'The "K" Destination',back:'The woman was in a place he shorthand as "K" — later confirmed as Karlsbad / Karlovy Vary.'},
+  {front:"Mail Schedule",back:"Mail from Teplitz to K took roughly two days, only running Mondays and Thursdays."},
+  {front:"Emotional State",back:"They had just had an intense meeting and separated — the letter reads as raw, unresolved longing."}
+];
+const cards=document.getElementById("datacards");
+dataPoints.forEach(d=>{
+  const el=document.createElement("button");
+  el.className="flip"; el.type="button";
+  el.innerHTML=`<div class="flip-inner"><div class="face front">${d.front}</div><div class="face back">${d.back}</div></div>`;
+  el.onclick=()=>el.classList.toggle("is-on");
+  cards.appendChild(el);
+});
+const timelineData=[
+  {date:"Jul 3, 1812",title:"The Prague Meeting",detail:'The day of the passionate meeting in Prague. Beethoven later apologized to Rahel Varnhagen for missing her evening because "a circumstance I could not foresee prevented me."'},
+  {date:"Jul 4, 1812",title:"Dawn Departures",detail:'Both left Prague at dawn, in opposite directions. Beethoven for Teplitz. The woman for "K."'},
+  {date:"Jul 5, 1812 · 4am",title:"Exhausted Arrival",detail:"Beethoven arrives exhausted in Teplitz — exactly as he wrote in the letter."},
+  {date:"Jul 6–7, 1812",title:"The Letter is Written",detail:'He writes the letter across three sittings, knowing the mail to "K" ran Mondays and Thursdays only. He never mailed it.'}
+];
+const tWrap=document.getElementById("timeline");
+const tDet=document.getElementById("timeline-detail");
+function showT(i){
+  [...tWrap.children].forEach((n,idx)=>n.classList.toggle("on",idx===i));
+  tDet.innerHTML=`<b>${timelineData[i].date} — ${timelineData[i].title}.</b> ${timelineData[i].detail}`;
+}
+timelineData.forEach((t,i)=>{
+  const n=document.createElement("div"); n.className="tnode";
+  n.innerHTML=`<div class="tdate">${t.date}</div><div>${t.title}</div>`;
+  n.onclick=()=>showT(i); tWrap.appendChild(n);
+});
+showT(0);
+const cityData={
+  prague:"<b>Prague — July 3, 1812.</b> Antonie (Toni) Brentano, her husband Franz, and their child are registered arriving at the Hotel Rotes Haus. Beethoven was nearby at the Gasthof zum Schwarzen Roß.",
+  teplitz:"<b>Teplitz — July 5–7, 1812.</b> Beethoven arrives at 4 a.m. on July 5 after leaving Prague at dawn on July 4. He writes the letter here over three sittings.",
+  karlsbad:"<b>Karlsbad (\"K\") — by July 5, 1812.</b> Antonie's family leaves Prague at dawn on July 4 and heads straight to Karlsbad, later listed in the Kurliste."
+};
+document.getElementById("mapinfo").innerHTML=cityData.prague;
+document.querySelectorAll(".city-dot").forEach(d=>d.onclick=()=>document.getElementById("mapinfo").innerHTML=cityData[d.dataset.city]);
+const archives=[
+  {name:"Prague Fremdenliste — July 3, 1812",ok:true,verdict:"Confirmed",body:"Antonie (Toni) Brentano, her husband Franz, and their child are registered arriving that day at the Hotel Rotes Haus (Red House), Jesuitengasse Nr. 147 — today Karlova ulice 44. Beethoven was in the same neighborhood at the Gasthof zum Schwarzen Roß."},
+  {name:"Karlsbad Kurliste — by July 5, 1812",ok:true,verdict:"Confirmed",body:"Antonie's family leaves Prague at dawn on July 4 and heads straight to Karlsbad, where she is later listed in the official guest register."},
+  {name:"Beethoven's Travel Record",ok:true,verdict:"Confirmed",body:"Beethoven leaves Prague the same morning (July 4) for Teplitz and arrives 4 a.m. on July 5 — matching the letter's own account."},
+  {name:"Josephine Brunsvik — Prague / Karlsbad, July 1812",ok:false,verdict:"No record",body:"Her June 1812 diary shows she wanted to visit Prague. Zero registration, zero hotel entry, zero Kurliste record placing her in Prague on July 3 or in Karlsbad in July 1812. Last confirmed location: Vienna."}
+];
+const ag=document.getElementById("archive-grid");
+archives.forEach(a=>{
+  const c=document.createElement("div");
+  c.className=`acard ${a.ok?"match":""}`;
+  c.innerHTML=`<div class="ahead"><h4>${a.name}</h4><span class="pill ${a.ok?"yes":"no"}">${a.verdict}</span></div><div class="abody">${a.body}</div>`;
+  c.querySelector(".ahead").onclick=()=>c.classList.toggle("open");
+  ag.appendChild(c);
+});
+ag.querySelector(".acard").classList.add("open");
+const rows=[
+  {date:"Jul 3",b:"Prague — passionate meeting",a:"Prague — arrives, Hotel Rotes Haus",j:"No record"},
+  {date:"Jul 4",b:"Departs Prague at dawn → Teplitz",a:"Departs Prague at dawn → Karlsbad",j:"No record"},
+  {date:"Jul 5",b:"Arrives Teplitz, 4 a.m.",a:"Arrives / registered in Karlsbad",j:"No record"},
+  {date:"Jul 6–7",b:"Writes the letter in Teplitz",a:"In Karlsbad (\"K\")",j:"Last known: Vienna area (June diary)"}
+];
+function renderMatrix(){
+  const show={beethoven:document.querySelector('[data-s=beethoven]').classList.contains("on"),antonie:document.querySelector('[data-s=antonie]').classList.contains("on"),josephine:document.querySelector('[data-s=josephine]').classList.contains("on")};
+  document.querySelector("table.matrix thead tr").innerHTML=`<th>Date</th>${show.beethoven?"<th>Beethoven</th>":""}${show.antonie?"<th>Antonie Brentano</th>":""}${show.josephine?"<th>Josephine von Brunsvik</th>":""}`;
+  document.getElementById("matrix-body").innerHTML=rows.map(r=>`<tr><td><b>${r.date}</b></td>${show.beethoven?`<td>${r.b}</td>`:""}${show.antonie?`<td>${r.a}</td>`:""}${show.josephine?`<td style="color:${r.j==="No record"?"var(--wine)":"inherit"}">${r.j}</td>`:""}</tr>`).join("");
+}
+document.querySelectorAll(".sbtn").forEach(btn=>btn.onclick=()=>{
+  const on=[...document.querySelectorAll(".sbtn.on")];
+  if(btn.classList.contains("on") && on.length<=1) return;
+  btn.classList.toggle("on"); renderMatrix();
+});
+renderMatrix();
+const formula=["Extract every concrete data point from the original document.","Build a strict timeline.","Go to the actual archives — hotel registers, guest lists, contemporary newspapers.","Map the movements geographically.","Test every candidate against the data — no speculation allowed.","Let the absences be as telling as the presences."];
+const fl=document.getElementById("formula-list");
+formula.forEach(f=>{const li=document.createElement("li"); li.textContent=f; li.onclick=()=>li.classList.toggle("done"); fl.appendChild(li);});
+document.getElementById("cta-submit").onclick=()=>{
+  const v=document.getElementById("cta-input").value.trim();
+  const msg=document.getElementById("cta-msg");
+  if(!v){msg.textContent="Type something first — even a hunch counts.";return;}
+  const existing=JSON.parse(localStorage.getItem("immortal-case-notes")||"[]");
+  existing.push(v); localStorage.setItem("immortal-case-notes",JSON.stringify(existing));
+  document.getElementById("cta-input").value="";
+  msg.textContent="Logged on this device. Now go build the timeline.";
+};
+const navButtons=[...document.querySelectorAll("#stepnav button")];
+navButtons.forEach(b=>b.onclick=()=>document.getElementById(b.dataset.target).scrollIntoView({behavior:"smooth",block:"start"}));
+const secs=navButtons.map(b=>document.getElementById(b.dataset.target));
+window.addEventListener("scroll",()=>{
+  let idx=0;
+  secs.forEach((s,i)=>{if(s.getBoundingClientRect().top-100<=0) idx=i;});
+  navButtons.forEach((b,i)=>b.classList.toggle("active",i===idx));
+});
+</script>
+</body>
+</html>
